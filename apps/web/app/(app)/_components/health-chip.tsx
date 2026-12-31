@@ -32,9 +32,9 @@ export function HealthChip() {
   }
 
   const colors = {
-    nominal: "bg-wuko-success-fg/15 text-wuko-success-fg",
-    degraded: "bg-wuko-warning-fg/15 text-wuko-warning-fg",
-    critical: "bg-wuko-danger-fg/15 text-wuko-danger-fg",
+    nominal: "bg-wuko-success-fg/10 text-wuko-success-fg",
+    degraded: "bg-wuko-warning-fg/10 text-wuko-warning-fg",
+    critical: "bg-wuko-danger-fg/10 text-wuko-danger-fg",
   };
 
   const dotColors = {
@@ -47,8 +47,12 @@ export function HealthChip() {
     <div
       className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium ${colors[status]}`}
     >
-      <span className={`size-1.5 rounded-full ${dotColors[status]}`} />
-      {label}
+      <span
+        aria-hidden="true"
+        className={`size-1.5 rounded-full ${dotColors[status]}`}
+      />
+      {/* On a phone only the dot shows; the words stay for screen readers. */}
+      <span className="sr-only sm:not-sr-only">{label}</span>
     </div>
   );
 }

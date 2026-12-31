@@ -22,8 +22,8 @@ export function EventRow({ event }: { event: AuditEvent }) {
 
   return (
     <div className="border-b border-wuko-border/50 py-4">
-      <div className="flex items-start gap-4">
-        <div className="w-20 shrink-0">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:gap-4">
+        <div className="flex shrink-0 items-baseline gap-2 sm:block sm:w-20">
           <div className="text-sm text-wuko-text">
             {formatRelativeTime(event.timestamp)}
           </div>
@@ -31,8 +31,8 @@ export function EventRow({ event }: { event: AuditEvent }) {
             {event.event_id}
           </div>
         </div>
-        <div className="flex-1">
-          <div className="flex items-center gap-2 text-sm">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
             <ActionIcon action={event.action} />
             <span className="font-mono text-wuko-heading">{event.actor}</span>
             <PersonaPill role={event.actor_role} />

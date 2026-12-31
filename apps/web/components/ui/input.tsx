@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 const inputVariants = cva(
   [
     "w-full bg-wuko-card text-wuko-heading placeholder:text-wuko-text-muted",
-    "border border-wuko-border outline-none transition-colors",
+    "border border-wuko-text-muted outline-none transition-colors",
     "focus-visible:border-wuko-accent focus-visible:ring-2 focus-visible:ring-wuko-accent/30",
     "disabled:opacity-50 disabled:cursor-not-allowed",
     "aria-invalid:border-wuko-danger-fg",

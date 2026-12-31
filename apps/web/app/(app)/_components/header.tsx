@@ -18,8 +18,8 @@ function EnvironmentChip() {
 
   const colors: Record<string, string> = {
     local: "bg-wuko-card text-wuko-text-muted border-wuko-border",
-    staging: "bg-wuko-warning-fg/15 text-wuko-warning-fg border-wuko-warning-fg/30",
-    production: "bg-wuko-danger-fg/15 text-wuko-danger-fg border-wuko-danger-fg/30",
+    staging: "bg-wuko-warning-fg/10 text-wuko-warning-fg border-wuko-warning-fg/30",
+    production: "bg-wuko-danger-fg/10 text-wuko-danger-fg border-wuko-danger-fg/30",
   };
   const className = colors[env] ?? colors.local;
 
@@ -37,7 +37,7 @@ export function Header() {
   const pageName = PAGE_NAMES[pathname] ?? "Console";
 
   return (
-    <header className="flex h-14 shrink-0 items-center gap-3 border-b border-wuko-border bg-wuko-bg px-4">
+    <header className="flex h-14 shrink-0 items-center gap-2 border-b border-wuko-border bg-wuko-bg px-3 sm:gap-3 sm:px-4">
       <div className="flex items-center gap-2.5">
         <div className="size-7">
           <Mascot />
@@ -46,12 +46,14 @@ export function Header() {
           <span className="text-sm font-semibold text-wuko-heading">Wuko</span>
           <span className="text-sm text-wuko-text-muted">Console</span>
         </div>
-        <EnvironmentChip />
+        <span className="hidden sm:inline-flex">
+          <EnvironmentChip />
+        </span>
       </div>
 
-      <div className="h-5 w-px bg-wuko-border" />
+      <div className="hidden h-5 w-px bg-wuko-border md:block" />
 
-      <span className="font-mono text-xs text-wuko-text-muted">
+      <span className="hidden font-mono text-xs text-wuko-text-muted md:inline">
         {pageName.toLowerCase()}
       </span>
 
