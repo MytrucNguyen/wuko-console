@@ -8,7 +8,15 @@ const Table = React.forwardRef<
   HTMLTableElement,
   React.HTMLAttributes<HTMLTableElement>
 >(({ className, children, ...props }, ref) => (
-  <div className="relative w-full overflow-auto">
+  // A wide table scrolls sideways inside this box. tabIndex, role and a name
+  // let keyboard and screen reader users reach it and scroll it (Safari does
+  // not make scrolling boxes focusable by itself).
+  <div
+    tabIndex={0}
+    role="region"
+    aria-label="Table"
+    className="relative w-full overflow-auto rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent"
+  >
     <table
       ref={ref}
       className={cn("w-full caption-bottom text-sm text-wuko-text", className)}

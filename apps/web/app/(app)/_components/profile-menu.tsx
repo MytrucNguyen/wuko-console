@@ -48,8 +48,10 @@ export function ProfileMenu() {
           className="h-8 gap-2 rounded-full! border border-wuko-border px-1 py-4.5"
         >
           <Avatar size="sm" fallback={initial} />
-          <span className="text-sm">{persona.label}</span>
-          <ChevronDown className="size-3.5 text-wuko-text-muted transition-transform data-[state=open]:rotate-180" />{" "}
+          <span className="sr-only text-sm sm:not-sr-only">{persona.label}</span>
+          <ChevronDown
+            aria-hidden="true"
+            className="size-3.5 text-wuko-text-muted transition-transform data-[state=open]:rotate-180" />{" "}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
