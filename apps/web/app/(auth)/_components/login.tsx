@@ -35,7 +35,7 @@ export function Login() {
                 href={persona.href}
                 className="flex w-full items-center gap-4 rounded-md border border-wuko-border bg-wuko-card p-4 text-left transition-colors hover:border-wuko-accent hover:bg-wuko-bg/60"
               >
-                <div className="flex h-10 w-10 shrink-0 self-start mt-1 items-center justify-center rounded-md bg-wuko-accent/15 text-wuko-accent">
+                <div className="flex h-10 w-10 shrink-0 self-start mt-1 items-center justify-center rounded-md bg-wuko-accent/10 text-wuko-accent">
                   <Icon className="h-5 w-5" />
                 </div>
                 <div className="flex flex-1 flex-col gap-1">

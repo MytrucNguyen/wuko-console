@@ -8,7 +8,7 @@ export function TableSkeleton({
   rowCount?: number;
 }) {
   return (
-    <main className="p-8">
+    <div className="p-4 md:p-8">
       <header className="mb-6 space-y-2">
         <Skeleton className="h-8 w-48" />
         <Skeleton className="h-4 w-64" />
@@ -45,6 +45,6 @@ export function TableSkeleton({
           <Skeleton className="h-8 w-16" />
         </div>
       </div>
-    </main>
+    </div>
   );
 }
