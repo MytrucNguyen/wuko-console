@@ -20,9 +20,9 @@ import type { Alert } from "@/types/alerts";
 
 function SeverityBadge({ severity }: { severity: Alert["severity"] }) {
   const colors = {
-    critical: "bg-wuko-danger-fg/15 text-wuko-danger-fg",
-    warning: "bg-wuko-warning-fg/15 text-wuko-warning-fg",
-    info: "bg-wuko-text-muted/15 text-wuko-text-muted",
+    critical: "bg-wuko-danger-fg/10 text-wuko-danger-fg",
+    warning: "bg-wuko-warning-fg/10 text-wuko-warning-fg",
+    info: "bg-wuko-text-muted/15 text-wuko-text",
   };
   return (
     <span
@@ -35,8 +35,8 @@ function SeverityBadge({ severity }: { severity: Alert["severity"] }) {
 
 function StatusBadge({ status }: { status: Alert["status"] }) {
   const colors = {
-    active: "bg-wuko-accent/15 text-wuko-accent",
-    acknowledged: "bg-wuko-text-muted/15 text-wuko-text-muted",
+    active: "bg-wuko-accent/10 text-wuko-accent",
+    acknowledged: "bg-wuko-text-muted/15 text-wuko-text",
     dismissed: "bg-wuko-card text-wuko-text-muted",
   };
   return (
@@ -148,6 +148,7 @@ export const columns: ColumnDef<Alert>[] = [
   },
   {
     id: "actions",
+    header: () => <span className="sr-only">Actions</span>,
     cell: ({ row }) => <RowActions alert={row.original} />,
     enableSorting: false,
     enableHiding: false,

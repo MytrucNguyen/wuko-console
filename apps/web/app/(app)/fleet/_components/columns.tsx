@@ -19,10 +19,10 @@ import type { Device } from "@/types/devices";
 
 function StatusBadge({ status }: { status: string }) {
   const colors: Record<string, string> = {
-    healthy: "bg-wuko-success-fg/15 text-wuko-success-fg",
-    updating: "bg-wuko-warning-fg/15 text-wuko-warning-fg",
-    offline: "bg-wuko-text-muted/15 text-wuko-text-muted",
-    degraded: "bg-wuko-danger-fg/15 text-wuko-danger-fg",
+    healthy: "bg-wuko-success-fg/10 text-wuko-success-fg",
+    updating: "bg-wuko-warning-fg/10 text-wuko-warning-fg",
+    offline: "bg-wuko-text-muted/15 text-wuko-text",
+    degraded: "bg-wuko-danger-fg/10 text-wuko-danger-fg",
   };
   const className = colors[status] ?? "bg-wuko-card text-wuko-text";
   return (
@@ -132,6 +132,7 @@ export const columns: ColumnDef<Device>[] = [
   },
   {
     id: "actions",
+    header: () => <span className="sr-only">Actions</span>,
     cell: ({ row }) => <RowActions device={row.original} />,
     enableSorting: false,
     enableHiding: false,

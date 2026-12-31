@@ -24,14 +24,14 @@ export default function FleetPage() {
 
   if (error) {
     return (
-      <main className="p-8 text-wuko-danger-fg">
+      <div role="alert" className="p-4 text-wuko-danger-fg md:p-8">
         <p>Error: {error.message}</p>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="p-8">
+    <div className="p-4 md:p-8">
       <header className="mb-6 flex items-baseline justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-wuko-heading">
@@ -52,6 +52,6 @@ export default function FleetPage() {
         enableColumnVisibility
         pageSize={10}
       />
-    </main>
+    </div>
   );
 }

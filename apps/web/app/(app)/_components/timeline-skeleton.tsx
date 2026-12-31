@@ -38,7 +38,7 @@ function SectionSkeleton({ rowCount }: { rowCount: number }) {
 
 export function TimelineSkeleton() {
   return (
-    <main className="p-8">
+    <div className="p-4 md:p-8">
       <header className="mb-6 flex items-start justify-between">
         <div className="space-y-2">
           <Skeleton className="h-3 w-24" />
@@ -51,6 +51,6 @@ export function TimelineSkeleton() {
 
       <SectionSkeleton rowCount={4} />
       <SectionSkeleton rowCount={3} />
-    </main>
+    </div>
   );
 }

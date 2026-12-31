@@ -27,9 +27,9 @@ export default function AuditLogPage() {
   }
   if (error) {
     return (
-      <main className="p-8 text-wuko-danger-fg">
+      <div role="alert" className="p-4 text-wuko-danger-fg md:p-8">
         <p>Error: {error.message}</p>
-      </main>
+      </div>
     );
   }
 
@@ -52,7 +52,7 @@ export default function AuditLogPage() {
   const hasFilters = actionFilter !== "all" || userFilter !== "all";
 
   return (
-    <main className="p-8">
+    <div className="p-4 md:p-8">
       <header className="mb-6 flex items-start justify-between">
         <div>
           <div className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-wuko-text-muted">
@@ -90,6 +90,6 @@ export default function AuditLogPage() {
           ))}
         </div>
       )}
-    </main>
+    </div>
   );
 }

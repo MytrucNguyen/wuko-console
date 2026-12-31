@@ -23,6 +23,7 @@ function NavLink({
   return (
     <Link
       href={item.href}
+      aria-current={isActive ? "page" : undefined}
       className={`flex items-center gap-3 rounded-md border px-3 py-2 text-sm transition-colors ${
         isActive
           ? "border-wuko-accent/30 bg-wuko-accent/10 text-wuko-heading"
@@ -30,14 +31,16 @@ function NavLink({
       }`}
     >
       <Icon
+        aria-hidden="true"
         className={`size-4 ${
           isActive ? "text-wuko-accent" : "text-wuko-text-muted"
         }`}
       />
       <span className="flex-1">{item.label}</span>
       {badge !== undefined && badge > 0 && (
-        <span className="rounded-full bg-wuko-card px-2 py-0.5 text-xs text-wuko-text-muted">
+        <span className="rounded-full bg-wuko-card px-2 py-0.5 text-xs text-wuko-text">
           {badge}
+          <span className="sr-only"> active</span>
         </span>
       )}
     </Link>
@@ -63,11 +66,14 @@ export function Sidebar() {
   });
 
   return (
-    <aside className="flex w-60 shrink-0 flex-col border-r border-wuko-border bg-wuko-bg p-3">
-      <div className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-wuko-text-muted">
+    <aside className="flex shrink-0 flex-col border-b border-wuko-border bg-wuko-bg p-2 md:w-60 md:border-b-0 md:border-r md:p-3">
+      <div className="mb-2 hidden px-3 text-[11px] font-semibold uppercase tracking-wider text-wuko-text-muted md:block">
         Workspace
       </div>
-      <nav className="flex flex-col gap-1">
+      <nav
+        aria-label="Workspace"
+        className="flex flex-row flex-wrap gap-1 md:flex-col md:flex-nowrap"
+      >
         {visibleItems.map((item) => (
           <NavLink
             key={item.href}

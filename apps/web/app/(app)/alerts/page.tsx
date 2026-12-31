@@ -24,16 +24,16 @@ export default function AlertsPage() {
 
   if (error) {
     return (
-      <main className="p-8 text-wuko-danger-fg">
+      <div role="alert" className="p-4 text-wuko-danger-fg md:p-8">
         <p>Error: {error.message}</p>
-      </main>
+      </div>
     );
   }
 
   const activeCount = data?.filter((a) => a.status === "active").length ?? 0;
 
   return (
-    <main className="p-8">
+    <div className="p-4 md:p-8">
       <header className="mb-6">
         <h1 className="text-2xl font-semibold text-wuko-heading">Alerts</h1>
         <p className="text-sm text-wuko-text-muted">
@@ -50,6 +50,6 @@ export default function AlertsPage() {
         enableColumnVisibility
         pageSize={10}
       />
-    </main>
+    </div>
   );
 }

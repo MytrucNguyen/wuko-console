@@ -26,11 +26,17 @@ export function FilterBar({
   availableUsers,
 }: FilterBarProps) {
   return (
-    <div className="mb-6 flex items-center gap-4 rounded-lg border border-wuko-border bg-wuko-card p-3">
+    <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-wuko-border bg-wuko-card p-3">
       <div className="flex items-center gap-2">
-        <span className="text-xs text-wuko-text-muted">Action</span>
+        <span id="audit-filter-action-label" className="text-xs text-wuko-text-muted">
+          Action
+        </span>
         <Select value={actionFilter} onValueChange={onActionChange}>
-          <SelectTrigger className="h-8 w-40">
+          <SelectTrigger
+            id="audit-filter-action"
+            aria-labelledby="audit-filter-action-label audit-filter-action"
+            className="h-8 w-40"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -45,9 +51,15 @@ export function FilterBar({
       </div>
 
       <div className="flex items-center gap-2">
-        <span className="text-xs text-wuko-text-muted">User</span>
+        <span id="audit-filter-user-label" className="text-xs text-wuko-text-muted">
+          User
+        </span>
         <Select value={userFilter} onValueChange={onUserChange}>
-          <SelectTrigger className="h-8 w-40">
+          <SelectTrigger
+            id="audit-filter-user"
+            aria-labelledby="audit-filter-user-label audit-filter-user"
+            className="h-8 w-40"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
